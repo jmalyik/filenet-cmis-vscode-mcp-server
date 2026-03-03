@@ -1,0 +1,10 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "npx vsce": true,
+        ".\\.venv\\Scripts\\python.exe": true
+    },
+    "cmisMcp.connection.url": "https://your-filenet-host/fncmis/resources/Service",
+    "cmisMcp.connection.user": "your-username",
+    "cmisMcp.connection.repositoryId": "OS",
+    "cmisMcp.connection.defaultLimit": 100
+}

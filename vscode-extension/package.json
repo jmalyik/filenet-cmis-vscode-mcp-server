@@ -1,0 +1,102 @@
+{
+  "name": "cmis-mcp-provider",
+  "displayName": "CMIS MCP Provider",
+  "description": "Publishes a CMIS MCP server to VS Code/Copilot Chat.",
+  "version": "0.1.1",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/CMIS_MCP.git"
+  },
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other",
+    "Chat"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:cmisMcp.configureConnection"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cmisMcp.configureConnection",
+        "title": "CMIS MCP: Configure Connection",
+        "category": "CMIS MCP"
+      },
+      {
+        "command": "cmisMcp.testConnection",
+        "title": "CMIS MCP: Test Connection",
+        "category": "CMIS MCP"
+      }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "cmis-mcp-provider.local",
+        "label": "Local CMIS MCP"
+      }
+    ],
+    "configuration": {
+      "title": "CMIS MCP Provider",
+      "properties": {
+        "cmisMcp.pythonCommand": {
+          "type": "string",
+          "default": "python",
+          "description": "Python command used to launch the MCP server (for example: python, py, /path/to/python)."
+        },
+        "cmisMcp.serverCommandArgs": {
+          "type": "array",
+          "default": [
+            "-m",
+            "cmis_mcp.server"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Arguments passed to the Python command to start the MCP server."
+        },
+        "cmisMcp.version": {
+          "type": "string",
+          "default": "0.1.1",
+          "description": "Version tag reported for the MCP server definition."
+        },
+        "cmisMcp.connection.url": {
+          "type": "string",
+          "default": "",
+          "description": "CMIS AtomPub endpoint URL (CMIS_URL)."
+        },
+        "cmisMcp.connection.user": {
+          "type": "string",
+          "default": "",
+          "description": "CMIS username (CMIS_USER)."
+        },
+        "cmisMcp.connection.repositoryId": {
+          "type": "string",
+          "default": "",
+          "description": "Optional CMIS repository id (CMIS_REPOSITORY_ID)."
+        },
+        "cmisMcp.connection.defaultLimit": {
+          "type": "number",
+          "default": 100,
+          "minimum": 1,
+          "description": "Default result limit for CMIS list/query operations (CMIS_DEFAULT_LIMIT)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.5",
+    "@types/vscode": "^1.105.0",
+    "typescript": "^5.6.3",
+    "@vscode/vsce": "^3.2.2"
+  }
+}

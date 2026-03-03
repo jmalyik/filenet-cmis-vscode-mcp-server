@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.vscode/*
+!.vscode/settings.json.example
+
+# Node / VS Code extension artifacts
+node_modules/
+out/
+dist/
+*.tsbuildinfo
+*.vsix
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
